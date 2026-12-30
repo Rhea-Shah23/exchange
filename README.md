@@ -38,3 +38,37 @@ Prices and quantities are whole numbers. By default you can hold at most 1000 un
 | [`exchange/`](exchange/) | Rust (Axum) server with REST and WebSocket APIs. Each market has its own in-memory order book and engine thread. |
 | [`client/`](client/) | Next.js trading console and admin panel. |
 | Storage | Trading state lives in memory and is saved in the background, so disk writes do not slow down order entry. |
+
+## Run it locally
+
+You need [Rust](https://rustup.rs) and Node.js. Start the server with your own admin token:
+
+```bash
+ADMIN_API_TOKEN=choose-a-token cargo run --release --manifest-path exchange/Cargo.toml
+```
+
+In a second terminal, start the web client at http://localhost:3000:
+
+```bash
+cd client
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+In a third terminal, create a market, create a trader and open trading:
+
+```bash
+AUTH="authorization: Bearer choose-a-token"
+JSON="content-type: application/json"
+
+curl -X POST localhost:8080/api/v1/admin/markets -H "$AUTH" -H "$JSON" \
+  -d '{"market_id":"BTC-USD","display_name":"Bitcoin","base_asset":"BTC","quote_asset":"USD","tick_size":1,"min_order_quantity":1,"reference_price":1000,"enabled":true}'
+
+curl -X POST localhost:8080/api/v1/admin/users -H "$AUTH" -H "$JSON" \
+  -d '{"username":"alice"}'
+
+curl -X POST localhost:8080/api/v1/admin/trading/start -H "$AUTH" -H "$JSON" -d '{}'
+```
+
+The second command returns an `api_key`. Use it to log in as a trader, or log in with your admin token to open the admin panel.
