@@ -30,3 +30,11 @@ curl -X POST http://localhost:8080/api/v1/orders \
 For live order books and fills, connect to the WebSocket at `/ws`. The full API reference is in [`docs/`](docs/).
 
 Prices and quantities are whole numbers. By default you can hold at most 1000 units long or short per market, and send 500 requests every 10 seconds.
+
+## How it works
+
+| Part | What it does |
+|---|---|
+| [`exchange/`](exchange/) | Rust (Axum) server with REST and WebSocket APIs. Each market has its own in-memory order book and engine thread. |
+| [`client/`](client/) | Next.js trading console and admin panel. |
+| Storage | Trading state lives in memory and is saved in the background, so disk writes do not slow down order entry. |
