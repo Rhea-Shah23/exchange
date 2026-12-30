@@ -72,3 +72,9 @@ curl -X POST localhost:8080/api/v1/admin/trading/start -H "$AUTH" -H "$JSON" -d 
 ```
 
 The second command returns an `api_key`. Use it to log in as a trader, or log in with your admin token to open the admin panel.
+
+## Admin panel
+
+Organizers can start and stop trading, manage markets and bots, send messages to teams and watch system health.
+
+![Admin panel](screenshots/admin.png)
